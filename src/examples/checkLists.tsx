@@ -141,7 +141,7 @@ const CheckListItemElement = (props: RenderElementProps) => {
 
   return (
     <div {...props.attributes} class={styles.CheckLists}>
-      <span contentEditable={false} class={styles.checkBox}>
+      <span contenteditable={false} class={styles.checkBox}>
         <input
           type="checkbox"
           checked={checked()}
@@ -155,7 +155,7 @@ const CheckListItemElement = (props: RenderElementProps) => {
         />
       </span>
       <span
-        contentEditable={!readOnly()}
+        contenteditable={!readOnly()}
         // suppressContentEditableWarning // TODO: This seems to be a React only thing?
         class={classNames(styles.label, checked() && styles.checked)}
       >

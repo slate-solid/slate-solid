@@ -1,12 +1,10 @@
 import {
-  createEffect,
   createMemo,
   createSignal,
-  onCleanup,
-  onMount,
-  splitProps,
-  type JSX,
+  onSettled,
+  omit,
 } from 'solid-js'
+import {type JSX} from '@solidjs/web'
 import { Descendant, Editor, Node, Operation, Scrubber, Selection } from 'slate'
 import { EDITOR_TO_ON_CHANGE } from 'slate-dom'
 import { FocusedContext } from '../hooks/useFocused'
@@ -27,7 +25,7 @@ const logger = new Logger('Slate')
  * is a mutable singleton so it won't ever register as "changed" otherwise.
  */
 
-export const Slate = (origProps: {
+export const Slate = (props: {
   editor: SolidEditor
   initialValue: Descendant[]
   children: JSX.Element
@@ -35,14 +33,14 @@ export const Slate = (origProps: {
   onSelectionChange?: (selection: Selection) => void
   onValueChange?: (value: Descendant[]) => void
 }) => {
-  const [props, restProps] = splitProps(origProps, [
+  const restProps = omit(props,
     'editor',
     'children',
     'onChange',
     'onSelectionChange',
     'onValueChange',
     'initialValue',
-  ])
+  )
 
   const initialEditor = createMemo(() => {
     if (!Node.isNodeList(props.initialValue)) {
@@ -110,18 +108,16 @@ export const Slate = (origProps: {
     setEditor(editor())
   }
 
-  createEffect(() => {
+  onSettled(() => {
     EDITOR_TO_ON_CHANGE.set(props.editor, onContextChange)
-  })
-  onCleanup(() => {
-    EDITOR_TO_ON_CHANGE.set(props.editor, () => {})
+    return () => { EDITOR_TO_ON_CHANGE.set(props.editor, () => {}) }
   })
 
   const [isFocused, setIsFocused] = createSignal(
     SolidEditor.isFocused(editor()),
   )
 
-  onMount(() => {
+  onSettled(() => {
     const fn = () => {
       // Call on next tick since this callback runs before the onFocus / onBlur
       // handlers run on the Editable. This ensures the `IS_FOCUSED` WeakMap has
@@ -139,14 +135,14 @@ export const Slate = (origProps: {
   })
 
   return (
-    <SlateSelectorContext.Provider value={selectorContext}>
-      <SlateContext.Provider value={context}>
-        <EditorContext.Provider value={editor}>
-          <FocusedContext.Provider value={isFocused}>
+    <SlateSelectorContext value={selectorContext}>
+      <SlateContext value={context}>
+        <EditorContext value={editor}>
+          <FocusedContext value={isFocused}>
             {props.children}
-          </FocusedContext.Provider>
-        </EditorContext.Provider>
-      </SlateContext.Provider>
-    </SlateSelectorContext.Provider>
+          </FocusedContext>
+        </EditorContext>
+      </SlateContext>
+    </SlateSelectorContext>
   )
 }

@@ -8,14 +8,13 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
     "target": "ESNext",
-    "baseUrl": ".",
     "paths": {
       "slate-dom-preview": ["../slate-dom-preview/src"]
     }

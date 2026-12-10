@@ -1,5 +1,5 @@
 import { Point, Range } from 'slate'
-import type { JSX } from 'solid-js/jsx-runtime'
+import type { JSX } from '@solidjs/web'
 
 // TODO: This module has a lot more code in `slate-react`.
 // For now just need the `Action` type. Also seems `Action` could possibly be

@@ -22,9 +22,8 @@ import {
   For,
   Match,
   Switch,
-  type JSX,
 } from 'solid-js'
-import { Portal } from 'solid-js/web'
+import { Portal, type JSX } from '@solidjs/web'
 import { classNames } from './utils/cssUtils'
 import { IS_MAC } from './utils/environment'
 import { Leaf } from './richText'
@@ -80,17 +79,18 @@ const MentionExample = () => {
     }
   }
 
-  createEffect(() => {
-    const t = target()
-    const c = chars()
-    if (t && c.length > 0) {
-      const el = ref.current!
-      const domRange = SolidEditor.toDOMRange(editor(), t)
-      const rect = domRange.getBoundingClientRect()
-      el.style.top = `${rect.top + window.pageYOffset + 24}px`
-      el.style.left = `${rect.left + window.pageXOffset}px`
+  createEffect(
+    () => [target(), chars()],
+    ([t, c]) => {
+      if (t && c.length > 0) {
+        const el = ref.current!
+        const domRange = SolidEditor.toDOMRange(editor(), t)
+        const rect = domRange.getBoundingClientRect()
+        el.style.top = `${rect.top + window.pageYOffset + 24}px`
+        el.style.left = `${rect.left + window.pageXOffset}px`
+      }
     }
-  })
+  )
 
   return (
     <Slate
@@ -233,13 +233,13 @@ const Mention = (props: RenderElementProps & { element: MentionElement }) => {
   return (
     <span
       {...props.attributes}
-      contentEditable={false}
+      contenteditable={false}
       data-cy={`mention-${props.element.character.replace(' ', '-')}`}
       style={style()}
     >
       {/* Prevent Chromium from interrupting IME when moving the cursor */}
       {/* 1. span + inline-block 2. div + contenteditable=false */}
-      <div contentEditable={false}>
+      <div contenteditable={false}>
         {IS_MAC ? (
           // Mac OS IME https://github.com/ianstormtaylor/slate/issues/3490
           <>

@@ -1,4 +1,5 @@
-import type { Accessor, JSX } from 'solid-js'
+import type { Accessor } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { HTMLEvent } from './types'
 import { SolidEditor } from '../plugin/solid-editor'
 import { Editor, Node, Range, Transforms } from 'slate'

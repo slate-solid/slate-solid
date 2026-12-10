@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { classNames } from '../utils/cssUtils'
 import { Menu } from './menu'
 import styles from './toolbar.module.css'

@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { isDOMNode, TRIPLE_CLICK, type DOMEditor } from 'slate-dom'
 import { SolidEditor } from '../plugin/solid-editor'
 import { Editor, Element, Node, Path, Transforms } from 'slate'

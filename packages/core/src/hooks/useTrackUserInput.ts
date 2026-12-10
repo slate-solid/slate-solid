@@ -1,4 +1,4 @@
-import { createEffect } from 'solid-js'
+import { onSettled } from 'solid-js'
 import { SolidEditor } from '../plugin/solid-editor'
 import { useSlateStatic } from './useSlateStatic'
 import { useRef } from './useRef'
@@ -24,7 +24,7 @@ export function useTrackUserInput() {
     })
   }
 
-  createEffect(() => () => cancelAnimationFrame(animationFrameIdRef.current))
+  onSettled(() => () => cancelAnimationFrame(animationFrameIdRef.current))
 
   return {
     receivedUserInput,

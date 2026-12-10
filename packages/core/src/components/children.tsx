@@ -1,4 +1,5 @@
-import { createMemo, For, type Accessor, type JSX } from 'solid-js'
+import { createMemo, For, type Accessor} from 'solid-js'
+import { type JSX } from '@solidjs/web'
 import { type Ancestor, Range, Editor, Element } from 'slate'
 import type {
   RenderElementProps,
@@ -59,7 +60,7 @@ export function Children(props: ChildrenProps) {
         return (
           <>
             {Element.isElement(n) ? (
-              <SelectedContext.Provider
+              <SelectedContext
                 // key={`provider-${key.id}`}
                 value={hasSel}
               >
@@ -72,7 +73,7 @@ export function Children(props: ChildrenProps) {
                   renderLeaf={props.renderLeaf}
                   selection={sel()}
                 />
-              </SelectedContext.Provider>
+              </SelectedContext>
             ) : (
               <TextComponent
                 decorations={ds()}

@@ -71,7 +71,7 @@ const SearchHighlightingExample = () => {
     <Slate editor={editor()} initialValue={initialValue}>
       <Toolbar>
         <div class={styles.toolbarContent}>
-          <Icon class={styles.icon} children="search" />
+          <Icon style={styles.icon} children="search" />
           <input
             type="search"
             placeholder="Search the text..."

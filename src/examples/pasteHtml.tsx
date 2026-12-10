@@ -17,7 +17,8 @@ import {
   type RenderLeafProps,
 } from '@slate-solid/core'
 import type { DOMNode } from 'slate-dom'
-import { createMemo, splitProps, type JSX } from 'solid-js'
+import { createMemo, omit } from 'solid-js'
+import { type JSX } from '@solidjs/web'
 import { classNames } from './utils/cssUtils'
 import styles from './pasteHtml.module.css'
 import { Leaf } from './richText'
@@ -189,12 +190,12 @@ const Element = (props: RenderElementProps) => {
 const allowedSchemes = ['http:', 'https:', 'mailto:', 'tel:']
 
 const SafeLink = (
-  propsOrig: RenderElementProps['attributes'] & {
+  props: RenderElementProps['attributes'] & {
     children: JSX.Element
     href: string
   },
 ) => {
-  const [props, restProps] = splitProps(propsOrig, ['children', 'href'])
+  const restProps = omit(props, 'children', 'href')
 
   const safeHref = createMemo(() => {
     let parsedUrl: URL | null = null

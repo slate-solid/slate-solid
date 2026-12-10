@@ -13,7 +13,7 @@ import type { AndroidInputManager } from '../hooks/android-input-manager/android
 import type { DeferredOperation, HTMLEvent } from './types'
 import { isEventHandled } from './isEventHandled'
 import { Logger } from './logger'
-import type { JSX } from 'solid-js/jsx-runtime'
+import type { JSX } from '@solidjs/web'
 import { setNodeWeakMaps } from './setNodeWeakMaps'
 
 const logger = new Logger('createOnDOMBeforeInput')

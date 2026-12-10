@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js/jsx-runtime'
+import type { JSX } from '@solidjs/web'
 import { Element, Range, Text as SlateText } from 'slate'
 import { useSlateStatic } from '../hooks/useSlateStatic'
 import { SolidEditor } from '../plugin/solid-editor'

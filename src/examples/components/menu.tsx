@@ -1,4 +1,5 @@
-import { splitProps, type JSX } from 'solid-js'
+import { omit } from 'solid-js'
+import { type JSX } from '@solidjs/web'
 import styles from './menu.module.css'
 
 export type MenuProps = {
@@ -7,8 +8,8 @@ export type MenuProps = {
   children: JSX.Element
 } & JSX.HTMLAttributes<HTMLDivElement>
 
-export function Menu(origProps: MenuProps) {
-  const [props, restProps] = splitProps(origProps, ['class', 'children', 'ref'])
+export function Menu(props: MenuProps) {
+  const restProps = omit(props, 'class', 'children', 'ref')
   return (
     <div
       {...restProps}

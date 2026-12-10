@@ -1,7 +1,8 @@
 import { IS_COMPOSING, type DOMEditor } from 'slate-dom'
 import { SolidEditor } from '../plugin/solid-editor'
 import type { HTMLEvent } from './types'
-import type { Accessor, JSX } from 'solid-js'
+import type { Accessor } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { isEventHandled } from './isEventHandled'
 
 /**

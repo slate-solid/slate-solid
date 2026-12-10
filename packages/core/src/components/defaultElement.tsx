@@ -2,17 +2,17 @@
  * The default element renderer.
  */
 import { useSlateStatic } from '../hooks/useSlateStatic'
-import { DynamicElement } from './html'
 import type { RenderElementProps } from './propTypes'
+import { dynamic } from '@solidjs/web'
 
 export const DefaultElement = (props: RenderElementProps) => {
   const editor = useSlateStatic()
 
-  const elType = () => (editor().isInline(props.element) ? 'span' : 'div')
+  const Element = dynamic(() => (editor().isInline(props.element) ? 'span' : 'div'))
 
   return (
-    <DynamicElement {...props.attributes} type={elType()}>
+    <Element {...props.attributes}>
       {props.children}
-    </DynamicElement>
+    </Element>
   )
 }

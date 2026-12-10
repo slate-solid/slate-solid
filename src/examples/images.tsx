@@ -110,7 +110,7 @@ const Image = (props: RenderElementProps) => {
   return (
     <div {...props.attributes}>
       {props.children}
-      <div contentEditable={false} class={styles.imageContent}>
+      <div contenteditable={false} class={styles.imageContent}>
         <img
           src={'url' in props.element ? props.element.url : ''}
           class={classNames(

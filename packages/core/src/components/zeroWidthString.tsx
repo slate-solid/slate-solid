@@ -1,5 +1,5 @@
 import { IS_ANDROID, IS_IOS } from 'slate-dom'
-import { createMemo, mergeProps, Show } from 'solid-js'
+import { createMemo, merge, Show } from 'solid-js'
 
 /**
  * Leaf strings without text, render as zero-width strings.
@@ -9,7 +9,7 @@ export const ZeroWidthString = (origProps: {
   isLineBreak?: boolean
   isMarkPlaceholder?: boolean
 }) => {
-  const props = mergeProps(
+  const props = merge(
     { length: 0, isLineBreak: false, isMarkPlaceholder: false },
     origProps,
   )

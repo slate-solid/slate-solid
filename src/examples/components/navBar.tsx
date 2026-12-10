@@ -1,4 +1,4 @@
-import { useLocation, A, useSearchParams } from '@solidjs/router'
+import { useLocation, useSearchParams } from '@solidjs/router'
 import { createSignal, For } from 'solid-js'
 import { BsCode } from 'solid-icons/bs'
 import styles from './navBar.module.css'
@@ -58,14 +58,13 @@ export function NavBar() {
         <For each={routePaths}>
           {path => (
             <li>
-              <A
-                class={styles.menuLink}
+              <a
+                class={[styles.menuLink, styles.active]}
                 href={withQuery(path)}
-                activeClass={styles.active}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {routeMap[path as RoutePath]?.label}
-              </A>
+              </a>
             </li>
           )}
         </For>

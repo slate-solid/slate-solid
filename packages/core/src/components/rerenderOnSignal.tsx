@@ -1,4 +1,5 @@
-import { children, type Accessor, type JSX } from 'solid-js'
+import { children, type Accessor } from 'solid-js'
+import { type JSX } from '@solidjs/web'
 
 /**
  * Re-render children whenever a signal updates.
