@@ -14,17 +14,13 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "paths": {
-      "@slate-solid/*": ["./packages/*/src"],
-      "slate-dom": ["./packages/slate-dom-preview/src"]
+      "@slate-solid/*": ["./packages/*/src"]
     }
   },
   "include": ["src"],
   "references": [
     {
       "path": "./packages/core"
-    },
-    {
-      "path": "./packages/slate-dom-preview"
     }
   ]
 }

@@ -14,14 +14,8 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
-    "target": "ESNext",
-    "paths": {
-      "slate-dom-preview": ["../slate-dom-preview/src"]
-    }
+    "target": "ESNext"
   },
   "references": [
-    {
-      "path": "../slate-dom-preview"
-    }
   ]
 }

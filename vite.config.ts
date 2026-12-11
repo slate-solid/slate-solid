@@ -16,10 +16,6 @@ export default defineConfig(({ mode }) => {
           find: /^@slate-solid\/(.*)/,
           replacement: `${packagesPath}/$1/src`,
         },
-        {
-          find: /^slate-dom$/,
-          replacement: `${packagesPath}/slate-dom-preview/src`,
-        },
       ]
     : []
 

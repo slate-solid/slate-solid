@@ -6,7 +6,7 @@ import {
   omit,
 } from 'solid-js'
 import { type JSX } from '@solidjs/web'
-import { Element, Text } from 'slate'
+import { Element, Text, NodeEntry } from 'slate'
 import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer'
 import String from './string'
 import { PLACEHOLDER_SYMBOL, EDITOR_TO_PLACEHOLDER_ELEMENT } from 'slate-dom'

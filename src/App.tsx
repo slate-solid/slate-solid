@@ -13,8 +13,9 @@ const App: Component = () => {
       <Router>
           {(props) => (
             <Loading>
-              <Layout/>
-              { props.children }
+              <Layout>
+                { props.children }
+              </Layout>
             </Loading>
           )}
       </Router>

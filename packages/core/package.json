@@ -18,7 +18,7 @@
   "typesVersions": {},
   "browser": {},
   "exports": {
-    "solid": {
+    ".": {
       "development": "./dist/index.jsx",
       "import": "./dist/index.jsx"
     }
@@ -39,12 +39,11 @@
   },
   "devDependencies": {
     "@types/lodash": "^4.17.7",
-    "slate": "^0.103.0",
-    "slate-dom": "npm:@slate-solid/slate-dom-preview@^1.0.6"
+    "slate": "^0.147.8"
   },
   "peerDependencies": {
-    "slate": ">=0.99.0",
-    "slate-dom": ">=0.99.0",
+    "slate": ">=0.147.8",
+    "slate-dom": ">=0.147.10",
     "solid-js": "^2.0.0"
   },
   "publishConfig": {
