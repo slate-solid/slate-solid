@@ -3,6 +3,7 @@ import {
   createMemo,
   createSignal,
   merge,
+  omit,
 } from 'solid-js'
 import { type JSX } from '@solidjs/web'
 import { Element, Text } from 'slate'
@@ -55,7 +56,7 @@ export interface LeafProps {
 const Leaf = (origProps: LeafProps) => {
   const props = merge(
     { renderLeaf: (props: RenderLeafProps) => <DefaultLeaf {...props} /> },
-    origProps,
+    origProps.renderLeaf ? origProps : omit(origProps, "renderLeaf"),
   )
 
   const editor = useSlateStatic()

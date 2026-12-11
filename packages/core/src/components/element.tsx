@@ -1,4 +1,4 @@
-import { createMemo, merge } from 'solid-js'
+import { createMemo, merge, omit } from 'solid-js'
 import { type JSX, dynamic } from '@solidjs/web'
 import { direction as getDirection } from 'direction'
 import { Editor, Element as SlateElement, Node, Range } from 'slate'
@@ -35,7 +35,7 @@ export interface ElementProps {
 const Element = (origProps: ElementProps) => {
   const props = merge(
     { renderElement: (p: RenderElementProps) => <DefaultElement {...p} /> },
-    origProps,
+    origProps.renderElement ? origProps : omit(origProps, "renderElement"),
   )
   const editor = useSlateStatic()
   const readOnly = useReadOnly()

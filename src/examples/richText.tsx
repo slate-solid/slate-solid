@@ -6,7 +6,7 @@ import {
   type RenderElementProps,
   type RenderLeafProps,
 } from '@slate-solid/core'
-import isHotkey from 'is-hotkey'
+import { isHotkey } from 'is-hotkey'
 import {
   Descendant,
   Editor,

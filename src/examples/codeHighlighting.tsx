@@ -30,7 +30,7 @@ import {
 import { createMemo } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { withHistory } from 'slate-history'
-import isHotkey from 'is-hotkey'
+import { isHotkey } from 'is-hotkey'
 import { CodeBlockElement } from './custom-types.d'
 import { normalizeTokens } from './utils/normalizeTokens'
 import { Button, Icon, Toolbar } from './components'

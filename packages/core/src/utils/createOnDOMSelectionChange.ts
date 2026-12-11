@@ -1,5 +1,6 @@
 import throttle from 'lodash/throttle'
 
+import { Accessor } from 'solid-js'
 import { Transforms } from 'slate'
 import {
   DOMEditor,
@@ -14,7 +15,7 @@ import type { MutableRefObject } from '../hooks/useRef'
 import type { AndroidInputManager } from '../hooks/android-input-manager/android-input-manager'
 
 export interface CreateOnDOMSelectionChangeProps {
-  editor: DOMEditor
+  editor: Accessor<DOMEditor>
   androidInputManagerRef: MutableRefObject<
     AndroidInputManager | null | undefined
   >
@@ -29,12 +30,13 @@ export interface CreateOnDOMSelectionChangeProps {
 
 export function createOnDOMSelectionChange({
   androidInputManagerRef,
-  editor,
   processing,
   readOnly,
   state,
+  ...props
 }: CreateOnDOMSelectionChangeProps) {
   return throttle(() => {
+    const editor = props.editor()
     const el = DOMEditor.toDOMNode(editor, editor)
     const root = el.getRootNode()
 

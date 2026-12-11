@@ -49,8 +49,8 @@ const HoveringToolbar = () => {
   const inFocus = useFocused()
 
   createEffect(
-    () => editor(),
-    (editor) => {
+    () => [editor(), inFocus()],
+    ([editor, inFocus]) => {
     const el = ref.current
     const { selection } = editor
 
@@ -60,7 +60,7 @@ const HoveringToolbar = () => {
 
     if (
       !selection ||
-      !inFocus() ||
+      !inFocus ||
       Range.isCollapsed(selection) ||
       Editor.string(editor, selection) === ''
     ) {

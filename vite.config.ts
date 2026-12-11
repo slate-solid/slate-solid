@@ -24,7 +24,6 @@ export default defineConfig(({ mode }) => {
     : []
 
   return {
-    base: '/slate-solid', // Needed for gh-pages
     plugins,
     server: {
       port: 3001,

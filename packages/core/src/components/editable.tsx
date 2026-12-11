@@ -142,7 +142,7 @@ export function Editable(origProps: EditableProps) {
     hasMarkPlaceholder: false,
   }
   const onDOMSelectionChange = createOnDOMSelectionChange({
-    editor: editor(),
+    editor,
     androidInputManagerRef,
     processing,
     readOnly: props.readOnly,
@@ -160,7 +160,7 @@ export function Editable(origProps: EditableProps) {
   })
 
   const onBeforeInput = createOnDOMBeforeInput({
-    editor: editor(),
+    editor,
     androidInputManagerRef,
     deferredOperations,
     processing,
@@ -180,7 +180,7 @@ export function Editable(origProps: EditableProps) {
   })
 
   const onClick = createOnClick({
-    editor: editor(),
+    editor,
     readOnly: props.readOnly,
     onClick: attributes.onClick,
   })

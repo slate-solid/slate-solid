@@ -13,7 +13,7 @@ importers:
         version: 9.9.0
       '@slate-solid/core':
         specifier: file:./packages/core
-        version: file:packages/core(@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0))(slate@0.103.0)
+        version: file:packages/core(@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0)(solid-js@2.0.5))(slate@0.103.0)(solid-js@2.0.5)
       '@solidjs/router':
         specifier: ^2.0.1
         version: 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
@@ -100,6 +100,9 @@ importers:
       scroll-into-view-if-needed:
         specifier: ^3.2.1
         version: 3.2.1
+      solid-js:
+        specifier: ^2.0.0
+        version: 2.0.5
     devDependencies:
       '@types/lodash':
         specifier: ^4.17.7
@@ -131,6 +134,9 @@ importers:
       scroll-into-view-if-needed:
         specifier: ^3.1.0
         version: 3.2.1
+      solid-js:
+        specifier: ^2.0.0
+        version: 2.0.5
       tiny-invariant:
         specifier: 1.3.1
         version: 1.3.1
@@ -865,6 +871,7 @@ packages:
     peerDependencies:
       slate: '>=0.99.0'
       slate-dom: '>=0.99.0'
+      solid-js: ^2.0.0
 
   '@slate-solid/slate-dom-preview@1.0.9':
     resolution: {integrity: sha512-u1Y1BInu42aa5ShKJmiX9sVb5Pcwf4p28QG5K0P95PAG8Rb+STcM8vAa0fYr0lcLJ3vWw2QqL5fQE4O5CtDJXw==}
@@ -875,6 +882,7 @@ packages:
     resolution: {directory: packages/slate-dom-preview, type: directory}
     peerDependencies:
       slate: '>=0.99.0'
+      solid-js: ^2.0.0
 
   '@solidjs/compiler-darwin-arm64@2.0.4':
     resolution: {integrity: sha512-RRhqp7t0qA2kVfD9oPDSO/KJzc9H0hdJJbboxOrZj2GHrhrjd2+zCZertHrgikenQPZOX+TnjfF5nquRR1daQw==}
@@ -2613,14 +2621,15 @@ snapshots:
 
   '@sinclair/typebox@0.27.12': {}
 
-  '@slate-solid/core@file:packages/core(@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0))(slate@0.103.0)':
+  '@slate-solid/core@file:packages/core(@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0)(solid-js@2.0.5))(slate@0.103.0)(solid-js@2.0.5)':
     dependencies:
       '@juggle/resize-observer': 3.4.0
       direction: 2.0.1
       lodash: 4.18.1
       scroll-into-view-if-needed: 3.2.1
       slate: 0.103.0
-      slate-dom: '@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0)'
+      slate-dom: '@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0)(solid-js@2.0.5)'
+      solid-js: 2.0.5
 
   '@slate-solid/slate-dom-preview@1.0.9(slate@0.103.0)':
     dependencies:
@@ -2633,7 +2642,7 @@ snapshots:
       slate: 0.103.0
       tiny-invariant: 1.3.1
 
-  '@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0)':
+  '@slate-solid/slate-dom-preview@file:packages/slate-dom-preview(slate@0.103.0)(solid-js@2.0.5)':
     dependencies:
       '@juggle/resize-observer': 3.4.0
       direction: 1.0.4
@@ -2642,6 +2651,7 @@ snapshots:
       lodash: 4.18.1
       scroll-into-view-if-needed: 3.2.1
       slate: 0.103.0
+      solid-js: 2.0.5
       tiny-invariant: 1.3.1
 
   '@solidjs/compiler-darwin-arm64@2.0.4':

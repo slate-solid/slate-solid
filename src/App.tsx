@@ -1,8 +1,9 @@
-import type { Component } from 'solid-js'
+import { type Component, Loading } from 'solid-js'
 
 import styles from './App.module.css'
 import { createRouter } from '@solidjs/router'
 import { routes } from './examples/routes'
+import { Layout } from './examples/components/layout'
 
 const App: Component = () => {
   const Router = createRouter({routes});
@@ -10,7 +11,12 @@ const App: Component = () => {
   return (
     <div class={styles.App}>
       <Router>
-        {(props) => props.children }
+          {(props) => (
+            <Loading>
+              <Layout/>
+              { props.children }
+            </Loading>
+          )}
       </Router>
     </div>
   )

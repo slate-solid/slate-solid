@@ -1,6 +1,6 @@
 import imageExtensions from 'image-extensions'
 import isUrl from 'is-url'
-import isHotkey from 'is-hotkey'
+import { isHotkey } from 'is-hotkey'
 import { Transforms, createEditor, Descendant, type Editor } from 'slate'
 import {
   Slate,
