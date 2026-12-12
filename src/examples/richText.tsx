@@ -6,7 +6,7 @@ import {
   type RenderElementProps,
   type RenderLeafProps,
 } from '@slate-solid/core'
-import isHotkey from 'is-hotkey'
+import { isHotkey } from 'is-hotkey'
 import {
   Descendant,
   Editor,
@@ -15,7 +15,8 @@ import {
   createEditor,
 } from 'slate'
 import { withHistory } from 'slate-history'
-import { Match, Switch, children, createMemo, type JSX } from 'solid-js'
+import { Match, Switch, children, createMemo } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 import { Button, Icon, Toolbar, type IconType } from './components'
 import type {

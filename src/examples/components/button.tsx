@@ -1,4 +1,5 @@
-import { splitProps, type JSX } from 'solid-js'
+import { omit } from 'solid-js'
+import { type JSX } from '@solidjs/web'
 import { classNames } from '../utils/cssUtils'
 import styles from './button.module.css'
 
@@ -10,14 +11,14 @@ export type ButtonProps = {
   children: JSX.Element
 } & JSX.HTMLAttributes<HTMLSpanElement>
 
-export function Button(origProps: ButtonProps) {
-  const [props, restProps] = splitProps(origProps, [
+export function Button(props: ButtonProps) {
+  const restProps = omit(props, 
     'ref',
     'children',
     'class',
     'active',
     'reversed',
-  ])
+  )
   return (
     <span
       {...restProps}

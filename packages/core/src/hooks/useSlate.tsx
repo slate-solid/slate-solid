@@ -9,7 +9,7 @@ import type { Editor } from 'slate'
 
 export interface SlateContextValue {
   v: number
-  editor: Accessor<SolidEditor>
+  editor: SolidEditor
 }
 
 export const SlateContext = createContext<Accessor<SlateContextValue> | null>(
@@ -29,8 +29,7 @@ export const useSlate = (): Accessor<Editor> => {
     )
   }
 
-  const { editor } = context()
-  return editor
+  return () => { return context().editor }
 }
 
 export const useSlateWithV = () => {

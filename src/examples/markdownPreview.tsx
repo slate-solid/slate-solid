@@ -76,19 +76,20 @@ const Leaf = (props: RenderLeafProps) => {
   return (
     <span
       {...props.attributes}
-      class={styles.Leaf}
-      classList={{
-        [styles.bold]: 'bold' in props.leaf && props.leaf.bold,
-        [styles.italic]: 'italic' in props.leaf && props.leaf.italic,
-        [styles.underlined]:
-          'underlined' in props.leaf && props.leaf.underlined,
-        [styles.title]: 'title' in props.leaf && !!props.leaf.title,
-        [styles.list]: 'list' in props.leaf && !!props.leaf.list,
-        [styles.hr]: 'hr' in props.leaf && !!props.leaf.hr,
-        [styles.blockQuote]:
-          'blockquote' in props.leaf && !!props.leaf.blockquote,
-        [styles.code]: 'code' in props.leaf && props.leaf.code,
-      }}
+      class={[
+        styles.Leaf,
+        {
+          [styles.bold]: 'bold' in props.leaf && props.leaf.bold,
+          [styles.italic]: 'italic' in props.leaf && props.leaf.italic,
+          [styles.underlined]:
+            'underlined' in props.leaf && props.leaf.underlined,
+          [styles.title]: 'title' in props.leaf && !!props.leaf.title,
+          [styles.list]: 'list' in props.leaf && !!props.leaf.list,
+          [styles.hr]: 'hr' in props.leaf && !!props.leaf.hr,
+          [styles.blockQuote]:
+            'blockquote' in props.leaf && !!props.leaf.blockquote,
+          [styles.code]: 'code' in props.leaf && props.leaf.code,
+        }]}
     >
       {props.children}
     </span>

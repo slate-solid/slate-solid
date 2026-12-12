@@ -1,5 +1,5 @@
-import { useLocation, A, useSearchParams } from '@solidjs/router'
-import { createSignal, For } from 'solid-js'
+import { useLocation, useSearchParams } from '@solidjs/router'
+import { createSignal, createMemo, For } from 'solid-js'
 import { BsCode } from 'solid-icons/bs'
 import styles from './navBar.module.css'
 import { classNames } from '../utils/cssUtils'
@@ -10,13 +10,11 @@ function ghSrcLink(branch: string, path?: string) {
 }
 
 export function NavBar() {
-  const location = useLocation()
-  const [query] = useSearchParams<RouteParams>()
-
-  const routeKey = () =>
-    location.pathname
+  const query = createMemo(() => useSearchParams<RouteParams>()[0])
+  const routeKey = createMemo(() => useLocation().pathname
       .replace(import.meta.env.BASE_URL, '')
       .replace(/\/$/, '') as RoutePath
+  )
 
   const label = () => routeMap[routeKey()]?.label
   const ghHref = () => ghSrcLink('main', routeMap[routeKey()]?.src)
@@ -37,15 +35,6 @@ export function NavBar() {
       ),
     )
 
-  const withQuery = (path: string) => {
-    const { devtools } = query
-    if (devtools == null) {
-      return path
-    }
-
-    return `${path}?devtools${devtools === 'open' ? '=open' : ''}`
-  }
-
   return (
     <nav class={styles.NavBar}>
       <div
@@ -58,14 +47,13 @@ export function NavBar() {
         <For each={routePaths}>
           {path => (
             <li>
-              <A
-                class={styles.menuLink}
-                href={withQuery(path)}
-                activeClass={styles.active}
+              <a
+                class={[styles.menuLink, styles.active]}
+                href={path}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {routeMap[path as RoutePath]?.label}
-              </A>
+              </a>
             </li>
           )}
         </For>

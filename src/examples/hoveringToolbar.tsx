@@ -11,7 +11,7 @@ import { Editor, createEditor, Descendant, Range } from 'slate'
 import { withHistory } from 'slate-history'
 
 import { Button, Icon, Menu, type IconType } from './components'
-import { Portal } from 'solid-js/web'
+import { Portal } from '@solidjs/web'
 import styles from './hoveringToolbar.module.css'
 import type { MarkFormat } from './custom-types'
 import { isMarkActive, Leaf, toggleMark } from './richText'
@@ -48,9 +48,11 @@ const HoveringToolbar = () => {
   const editor = useSlate()
   const inFocus = useFocused()
 
-  createEffect(() => {
+  createEffect(
+    () => [editor(), inFocus()],
+    ([editor, inFocus]) => {
     const el = ref.current
-    const { selection } = editor()
+    const { selection } = editor
 
     if (!el) {
       return
@@ -58,9 +60,9 @@ const HoveringToolbar = () => {
 
     if (
       !selection ||
-      !inFocus() ||
+      !inFocus ||
       Range.isCollapsed(selection) ||
-      Editor.string(editor(), selection) === ''
+      Editor.string(editor, selection) === ''
     ) {
       el.removeAttribute('style')
       return

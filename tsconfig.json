@@ -3,29 +3,24 @@
     "strict": true,
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "types": ["vite/client"],
     "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "@slate-solid/*": ["./packages/*/src"],
-      "slate-dom": ["./packages/slate-dom-preview/src"]
+      "@slate-solid/*": ["./packages/*/src"]
     }
   },
   "include": ["src"],
   "references": [
     {
       "path": "./packages/core"
-    },
-    {
-      "path": "./packages/slate-dom-preview"
     }
   ]
 }

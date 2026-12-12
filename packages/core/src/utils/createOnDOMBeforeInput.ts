@@ -1,3 +1,4 @@
+import { type Accessor } from 'solid-js'
 import { Editor, Element, Node, Range, Transforms } from 'slate'
 import {
   EDITOR_TO_USER_SELECTION,
@@ -13,13 +14,13 @@ import type { AndroidInputManager } from '../hooks/android-input-manager/android
 import type { DeferredOperation, HTMLEvent } from './types'
 import { isEventHandled } from './isEventHandled'
 import { Logger } from './logger'
-import type { JSX } from 'solid-js/jsx-runtime'
+import type { JSX } from '@solidjs/web'
 import { setNodeWeakMaps } from './setNodeWeakMaps'
 
 const logger = new Logger('createOnDOMBeforeInput')
 
 export interface CreateOnDOMBeforeInputProps {
-  editor: DOMEditor
+  editor: Accessor<DOMEditor>
   androidInputManagerRef: MutableRefObject<
     AndroidInputManager | null | undefined
   >
@@ -34,7 +35,6 @@ export interface CreateOnDOMBeforeInputProps {
 }
 
 export function createOnDOMBeforeInput({
-  editor,
   androidInputManagerRef,
   deferredOperations,
   processing,
@@ -44,9 +44,11 @@ export function createOnDOMBeforeInput({
   onDOMSelectionChange,
   onStopComposing,
   onUserInput,
+  ...props
 }: CreateOnDOMBeforeInputProps) {
   return (event: HTMLEvent<InputEvent>): void => {
     logger.debug('inputType:', event.inputType, event)
+    const editor = props.editor()
 
     const el = SolidEditor.toDOMNode(editor, editor)
     const root = el.getRootNode()

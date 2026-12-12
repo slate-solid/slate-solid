@@ -1,4 +1,4 @@
-import { createEffect, createSignal, mergeProps } from 'solid-js'
+import { createEffect, createSignal, merge } from 'solid-js'
 
 /**
  * Leaf strings with text in them.
@@ -7,7 +7,7 @@ export const TextString = (origProps: {
   text: string
   isTrailing?: boolean
 }) => {
-  const props = mergeProps({ isTrailing: false }, origProps)
+  const props = merge({ isTrailing: false }, origProps)
 
   const getTextContent = () => {
     return `${props.text ?? ''}${props.isTrailing ? '\n' : ''}`

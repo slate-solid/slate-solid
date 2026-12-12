@@ -17,12 +17,13 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  mergeProps,
-  onCleanup,
-  onMount,
-  splitProps,
-  type JSX,
+  merge,
+  onSettled,
+  omit,
 } from 'solid-js'
+import {
+  type JSX
+} from '@solidjs/web'
 import type { AndroidInputManager } from '../hooks/android-input-manager/android-input-manager'
 import { ComposingContext } from '../hooks/useComposing'
 import { DecorateContext } from '../hooks/useDecorate'
@@ -81,7 +82,7 @@ export type EditableProps = {
 } & Omit<JSX.TextareaHTMLAttributes<HTMLDivElement>, 'style'>
 
 export function Editable(origProps: EditableProps) {
-  const [namedProps, attributes] = splitProps(origProps, [
+  const attributes = omit(origProps,
     'decorate',
     'onDOMBeforeInput',
     'placeholder',
@@ -92,9 +93,9 @@ export function Editable(origProps: EditableProps) {
     'scrollSelectionIntoView',
     'style',
     'disableDefaultStyles',
-  ])
+  )
 
-  const props = mergeProps(
+  const props = merge(
     {
       decorate: defaultDecorate,
       disableDefaultStyles: false,
@@ -105,7 +106,7 @@ export function Editable(origProps: EditableProps) {
       scrollSelectionIntoView: defaultScrollSelectionIntoView,
       style: {},
     },
-    namedProps,
+    origProps,
   )
 
   const androidInputManagerRef = useRef<
@@ -115,12 +116,15 @@ export function Editable(origProps: EditableProps) {
   const editor = useSlate()
   const selection = createMemo(() => editor().selection)
 
-  createEffect(() => {
-    logger.groupCollapsed('editor()')
-    logger.debug('selection:', JSON.stringify(selection()))
-    logger.debug('children:', JSON.stringify(editor().children, undefined, 2))
-    logger.groupEnd()
-  })
+  createEffect(
+    () => [selection(), editor()],
+    ([selection, editor]) => {
+      logger.groupCollapsed('editor()')
+      logger.debug('selection:', JSON.stringify(selection))
+      logger.debug('children:', JSON.stringify(editor.children, undefined, 2))
+      logger.groupEnd()
+    }
+  )
 
   // Rerender editor when composition status changed
   const [isComposing, setIsComposing] = createSignal(false)
@@ -138,7 +142,7 @@ export function Editable(origProps: EditableProps) {
     hasMarkPlaceholder: false,
   }
   const onDOMSelectionChange = createOnDOMSelectionChange({
-    editor: editor(),
+    editor,
     androidInputManagerRef,
     processing,
     readOnly: props.readOnly,
@@ -156,7 +160,7 @@ export function Editable(origProps: EditableProps) {
   })
 
   const onBeforeInput = createOnDOMBeforeInput({
-    editor: editor(),
+    editor,
     androidInputManagerRef,
     deferredOperations,
     processing,
@@ -176,7 +180,7 @@ export function Editable(origProps: EditableProps) {
   })
 
   const onClick = createOnClick({
-    editor: editor(),
+    editor,
     readOnly: props.readOnly,
     onClick: attributes.onClick,
   })
@@ -272,7 +276,7 @@ export function Editable(origProps: EditableProps) {
     state.isDraggingInternally = false
   }
 
-  onMount(() => {
+  onSettled(() => {
     const window = SolidEditor.getWindow(editor())
     window.document.addEventListener(
       'selectionchange',
@@ -285,32 +289,35 @@ export function Editable(origProps: EditableProps) {
 
     window.document.addEventListener('dragend', onStoppedDragging)
     window.document.addEventListener('drop', onStoppedDragging)
-  })
 
-  onCleanup(() => {
-    const window = SolidEditor.getWindow(editor())
-    window.document.removeEventListener(
-      'selectionchange',
-      scheduleOnDOMSelectionChange,
-    )
+    return () => {
+      const window = SolidEditor.getWindow(editor())
+      window.document.removeEventListener(
+        'selectionchange',
+        scheduleOnDOMSelectionChange,
+      )
 
-    window.document.removeEventListener('dragend', onStoppedDragging)
-    window.document.removeEventListener('drop', onStoppedDragging)
+      window.document.removeEventListener('dragend', onStoppedDragging)
+      window.document.removeEventListener('drop', onStoppedDragging)
+    }
   })
 
   // This needs to run in `createEffect` to ensure `ref.current` has been set.
-  createEffect(() => {
-    // Update element-related weak maps with the DOM element ref.
-    let window
-    if (ref.current && (window = getDefaultView(ref.current))) {
-      EDITOR_TO_WINDOW.set(editor(), window)
-      EDITOR_TO_ELEMENT.set(editor(), ref.current)
-      NODE_TO_ELEMENT.set(editor(), ref.current)
-      ELEMENT_TO_NODE.set(ref.current, editor())
-    } else {
-      NODE_TO_ELEMENT.delete(editor())
+  createEffect(
+    () => editor(),
+    (editor) => {
+      // Update element-related weak maps with the DOM element ref.
+      let window
+      if (ref.current && (window = getDefaultView(ref.current))) {
+        EDITOR_TO_WINDOW.set(editor, window)
+        EDITOR_TO_ELEMENT.set(editor, ref.current)
+        NODE_TO_ELEMENT.set(editor, ref.current)
+        ELEMENT_TO_NODE.set(ref.current, editor)
+      } else {
+        NODE_TO_ELEMENT.delete(editor)
+      }
     }
-  })
+  )
 
   const showPlaceholder = createMemo(
     () =>
@@ -374,7 +381,6 @@ export function Editable(origProps: EditableProps) {
 
       return decorations
     },
-    undefined,
     { equals: isArrayEqual },
   )
 
@@ -398,10 +404,10 @@ export function Editable(origProps: EditableProps) {
   }))
 
   return (
-    <ReadOnlyContext.Provider value={() => props.readOnly}>
-      <ComposingContext.Provider value={isComposing}>
+    <ReadOnlyContext value={() => props.readOnly}>
+      <ComposingContext value={isComposing}>
         <RerenderOnSignal signal={isComposing}>
-          <DecorateContext.Provider value={props.decorate}>
+          <DecorateContext value={props.decorate}>
             {/* TODO: RestoreDOM */}
             {/* <RestoreDOM node={ref} receivedUserInput={receivedUserInput}> */}
             <div
@@ -421,8 +427,7 @@ export function Editable(origProps: EditableProps) {
               // @ts-expect-error autocorrect is not included in the types
               autocorrect={
                 HAS_BEFORE_INPUT_SUPPORT || !CAN_USE_DOM
-                  ? // @ts-expect-error autocorrect is not included in the types
-                    attributes.autocorrect
+                  ? attributes.autocorrect
                   : 'false'
               }
               autocapitalize={
@@ -433,7 +438,7 @@ export function Editable(origProps: EditableProps) {
               data-slate-editor
               data-slate-node="value"
               // explicitly set this
-              contentEditable={!props.readOnly}
+              contenteditable={!props.readOnly}
               // in some cases, a decoration needs access to the range / selection to decorate a text node,
               // then you will select the whole text node when you select part the of text
               // this magic zIndex="-1" will fix it
@@ -479,9 +484,9 @@ export function Editable(origProps: EditableProps) {
               />
             </div>
             {/* </RestoreDOM> */}
-          </DecorateContext.Provider>
+          </DecorateContext>
         </RerenderOnSignal>
-      </ComposingContext.Provider>
-    </ReadOnlyContext.Provider>
+      </ComposingContext>
+    </ReadOnlyContext>
   )
 }

@@ -1,16 +1,13 @@
 import { defineConfig, type PluginOption } from 'vite'
-import solidPlugin from 'vite-plugin-solid'
+import solidPlugin from '@solidjs/vite-plugin'
 import path from 'node:path'
-import devtools from 'solid-devtools/vite'
 
-const packagesPath = path.join(__dirname, 'packages')
+const packagesPath = path.join(import.meta.dirname, 'packages')
 
 export default defineConfig(({ mode }) => {
   const isDev = mode === 'development'
 
-  const plugins: PluginOption[] = isDev
-    ? [devtools({ autoname: true }), solidPlugin()]
-    : [solidPlugin()]
+  const plugins: PluginOption[] = [solidPlugin()]
 
   const alias = isDev
     ? [
@@ -19,15 +16,10 @@ export default defineConfig(({ mode }) => {
           find: /^@slate-solid\/(.*)/,
           replacement: `${packagesPath}/$1/src`,
         },
-        {
-          find: /^slate-dom$/,
-          replacement: `${packagesPath}/slate-dom-preview/src`,
-        },
       ]
     : []
 
   return {
-    base: '/slate-solid', // Needed for gh-pages
     plugins,
     server: {
       port: 3001,

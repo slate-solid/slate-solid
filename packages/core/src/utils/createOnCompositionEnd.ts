@@ -1,4 +1,5 @@
-import type { Accessor, JSX } from 'solid-js'
+import type { Accessor } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { AndroidInputManager } from '../hooks/android-input-manager/android-input-manager'
 import type { MutableRefObject } from '../hooks/useRef'
 import {

@@ -66,8 +66,8 @@ const EditableVoid = (props: RenderElementProps) => {
   const [inputValue, setInputValue] = createSignal('')
 
   return (
-    // Need contentEditable=false or Firefox has issues with certain input types.
-    <div {...props.attributes} contentEditable={false}>
+    // Need contenteditable=false or Firefox has issues with certain input types.
+    <div {...props.attributes} contenteditable={false}>
       <div class={styles.form}>
         <h4>Name:</h4>
         <input

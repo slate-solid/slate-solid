@@ -1,4 +1,5 @@
-import { onCleanup, onMount, type JSX } from 'solid-js'
+import { onCleanup, onSettled } from 'solid-js'
+import { type JSX } from '@solidjs/web'
 
 export interface DebugRenderProps {
   label: string
@@ -9,12 +10,9 @@ export interface DebugRenderProps {
  * Component for debugging render, mount, unmount, etc.
  */
 export function DebugRender(props: DebugRenderProps) {
-  onMount(() => {
+  onSettled(() => {
     console.log(`[DebugRender] ${props.label} onMount`)
-  })
-
-  onCleanup(() => {
-    console.log(`[DebugRender] ${props.label} onCleanup`)
+    return console.log(`[DebugRender] ${props.label} onCleanup`)
   })
 
   return <>{props.children}</>

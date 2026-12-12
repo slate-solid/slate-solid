@@ -1,4 +1,5 @@
-import type { JSX } from 'solid-js'
+import type { Accessor } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { isDOMNode, TRIPLE_CLICK, type DOMEditor } from 'slate-dom'
 import { SolidEditor } from '../plugin/solid-editor'
 import { Editor, Element, Node, Path, Transforms } from 'slate'
@@ -6,15 +7,17 @@ import { isEventHandled } from './isEventHandled'
 import type { HTMLEvent } from './types'
 
 export function createOnClick({
-  editor,
   readOnly,
   onClick,
+  ...props
 }: {
-  editor: DOMEditor
+  editor: Accessor<DOMEditor>
   readOnly: boolean
   onClick?: JSX.EventHandlerUnion<HTMLDivElement, MouseEvent>
 }) {
   return (event: HTMLEvent<MouseEvent>) => {
+    const editor = props.editor()
+
     if (
       SolidEditor.hasTarget(editor, event.target) &&
       !isEventHandled(event, onClick) &&

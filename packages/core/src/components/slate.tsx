@@ -1,20 +1,14 @@
 import {
-  createEffect,
   createMemo,
   createSignal,
-  onCleanup,
-  onMount,
-  splitProps,
-  type JSX,
+  onSettled,
+  omit,
 } from 'solid-js'
+import {type JSX} from '@solidjs/web'
 import { Descendant, Editor, Node, Operation, Scrubber, Selection } from 'slate'
 import { EDITOR_TO_ON_CHANGE } from 'slate-dom'
 import { FocusedContext } from '../hooks/useFocused'
 import { SlateContext, SlateContextValue } from '../hooks/useSlate'
-import {
-  useSelectorContext,
-  SlateSelectorContext,
-} from '../hooks/useSelectorContext'
 import { EditorContext } from '../hooks/useSlateStatic'
 import { SolidEditor } from '../plugin/solid-editor'
 import { Logger } from '../utils/logger'
@@ -27,7 +21,7 @@ const logger = new Logger('Slate')
  * is a mutable singleton so it won't ever register as "changed" otherwise.
  */
 
-export const Slate = (origProps: {
+export const Slate = (props: {
   editor: SolidEditor
   initialValue: Descendant[]
   children: JSX.Element
@@ -35,14 +29,14 @@ export const Slate = (origProps: {
   onSelectionChange?: (selection: Selection) => void
   onValueChange?: (value: Descendant[]) => void
 }) => {
-  const [props, restProps] = splitProps(origProps, [
+  const restProps = omit(props,
     'editor',
     'children',
     'onChange',
     'onSelectionChange',
     'onValueChange',
     'initialValue',
-  ])
+  )
 
   const initialEditor = createMemo(() => {
     if (!Node.isNodeList(props.initialValue)) {
@@ -67,19 +61,16 @@ export const Slate = (origProps: {
     return props.editor
   })
 
-  const [editor, setEditor] = createSignal(initialEditor(), {
+  const [editor, setEditor] = createSignal(initialEditor, {
     // The editor reference doesn't change, so we have to mark it as !== for
     // every signal
     equals: () => false,
   })
 
-  const [context, setContext] = createSignal<SlateContextValue>({
+  const [context, setContext] = createSignal<SlateContextValue>(() => ({
     v: 0,
-    editor,
-  })
-
-  const { selectorContext, onChange: handleSelectorChange } =
-    useSelectorContext(editor())
+    editor: editor(),
+  }))
 
   const onContextChange = (options?: { operation?: Operation }) => {
     logger.groupCollapsed('onContextChange', options?.operation)
@@ -103,25 +94,22 @@ export const Slate = (origProps: {
 
     setContext(prevContext => ({
       v: prevContext.v + 1,
-      editor,
+      editor: editor(),
     }))
-    handleSelectorChange(editor())
 
     setEditor(editor())
   }
 
-  createEffect(() => {
+  onSettled(() => {
     EDITOR_TO_ON_CHANGE.set(props.editor, onContextChange)
-  })
-  onCleanup(() => {
-    EDITOR_TO_ON_CHANGE.set(props.editor, () => {})
+    return () => { EDITOR_TO_ON_CHANGE.set(props.editor, () => {}) }
   })
 
   const [isFocused, setIsFocused] = createSignal(
-    SolidEditor.isFocused(editor()),
+    () => SolidEditor.isFocused(editor()),
   )
 
-  onMount(() => {
+  onSettled(() => {
     const fn = () => {
       // Call on next tick since this callback runs before the onFocus / onBlur
       // handlers run on the Editable. This ensures the `IS_FOCUSED` WeakMap has
@@ -139,14 +127,12 @@ export const Slate = (origProps: {
   })
 
   return (
-    <SlateSelectorContext.Provider value={selectorContext}>
-      <SlateContext.Provider value={context}>
-        <EditorContext.Provider value={editor}>
-          <FocusedContext.Provider value={isFocused}>
-            {props.children}
-          </FocusedContext.Provider>
-        </EditorContext.Provider>
-      </SlateContext.Provider>
-    </SlateSelectorContext.Provider>
+    <SlateContext value={context}>
+      <EditorContext value={editor}>
+        <FocusedContext value={isFocused}>
+          {props.children}
+        </FocusedContext>
+      </EditorContext>
+    </SlateContext>
   )
 }

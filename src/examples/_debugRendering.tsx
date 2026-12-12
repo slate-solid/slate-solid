@@ -1,5 +1,5 @@
 import { DebugRender } from '@slate-solid/core'
-import { createSignal, For, onCleanup, onMount } from 'solid-js'
+import { createSignal, For, onSettled } from 'solid-js'
 
 let count = 0
 const initialValue = [{ label: 'a' }, { label: 'b' }]
@@ -10,17 +10,14 @@ export function DebugRenderingExample() {
   const [value, setValue] = createSignal(initialValue, { equals: () => false })
 
   let interval: number
-  onMount(() => {
+  onSettled(() => {
     interval = setInterval(() => {
       console.log('Tick')
       initialValue[1].label = `b${++count}`
       initialValue.push({ label: `${count}` })
       setValue(value)
     }, 2000)
-  })
-
-  onCleanup(() => {
-    clearInterval(interval)
+    return clearInterval(interval)
   })
 
   return (

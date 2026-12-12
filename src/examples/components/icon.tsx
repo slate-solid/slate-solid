@@ -19,15 +19,11 @@ import {
   BsTrash,
   BsLink,
 } from 'solid-icons/bs'
+import { IconProps } from 'solid-icons/lib'
 import { IoUnlink } from 'solid-icons/io'
-import { Dynamic } from 'solid-js/web'
+import { dynamic } from '@solidjs/web'
 
-export interface IconProps {
-  class?: string
-  ref?: HTMLSpanElement
-  size?: number
-  children: IconType
-}
+export type IconType = keyof typeof iconTypeMap
 
 export const iconTypeMap = {
   add: BsPlus,
@@ -54,14 +50,9 @@ export const iconTypeMap = {
   format_align_justify: BsJustify,
 }
 
-export type IconType = keyof typeof iconTypeMap
-
-export function Icon(props: IconProps) {
+export function Icon(props: IconProps & { children: IconType }) {
+  const Component = dynamic(() => iconTypeMap[props.children])
   return (
-    <Dynamic
-      class={props.class}
-      size={props.size}
-      component={iconTypeMap[props.children]}
-    />
+    <Component {...props}/>
   )
 }

@@ -1,7 +1,7 @@
 import { createEditor, Descendant } from 'slate'
 import { Slate, Editable, withSolid } from '@slate-solid/core'
 import { withHistory } from 'slate-history'
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { createMemo } from 'solid-js'
 
 const ShadowDOM = () => {

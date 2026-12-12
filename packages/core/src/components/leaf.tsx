@@ -2,10 +2,11 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  JSX,
-  mergeProps,
+  merge,
+  omit,
 } from 'solid-js'
-import { Element, Text } from 'slate'
+import { type JSX } from '@solidjs/web'
+import { Element, Text, NodeEntry } from 'slate'
 import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer'
 import String from './string'
 import { PLACEHOLDER_SYMBOL, EDITOR_TO_PLACEHOLDER_ELEMENT } from 'slate-dom'
@@ -53,9 +54,9 @@ export interface LeafProps {
  * Individual leaves in a text node with unique formatting.
  */
 const Leaf = (origProps: LeafProps) => {
-  const props = mergeProps(
+  const props = merge(
     { renderLeaf: (props: RenderLeafProps) => <DefaultLeaf {...props} /> },
-    origProps,
+    origProps.renderLeaf ? origProps : omit(origProps, "renderLeaf"),
   )
 
   const editor = useSlateStatic()
@@ -89,21 +90,24 @@ const Leaf = (origProps: LeafProps) => {
   }
 
   const leafIsPlaceholder = () => Boolean(props.leaf[PLACEHOLDER_SYMBOL])
-  createEffect(() => {
-    if (leafIsPlaceholder()) {
-      if (!showPlaceholderTimeoutRef.current) {
-        // Delay the placeholder, so it will not render in a selection
-        showPlaceholderTimeoutRef.current = setTimeout(() => {
-          setShowPlaceholder(true)
-          showPlaceholderTimeoutRef.current = null
-        }, PLACEHOLDER_DELAY)
+  createEffect(
+    () => leafIsPlaceholder(),
+    (leafIsPlaceholder) => {
+      if (leafIsPlaceholder) {
+        if (!showPlaceholderTimeoutRef.current) {
+          // Delay the placeholder, so it will not render in a selection
+          showPlaceholderTimeoutRef.current = setTimeout(() => {
+            setShowPlaceholder(true)
+            showPlaceholderTimeoutRef.current = null
+          }, PLACEHOLDER_DELAY)
+        }
+      } else {
+        clearTimeoutRef(showPlaceholderTimeoutRef)
+        setShowPlaceholder(false)
       }
-    } else {
-      clearTimeoutRef(showPlaceholderTimeoutRef)
-      setShowPlaceholder(false)
+      return () => clearTimeoutRef(showPlaceholderTimeoutRef)
     }
-    return () => clearTimeoutRef(showPlaceholderTimeoutRef)
-  })
+  )
 
   const children = createMemo(() => {
     let children = (
@@ -133,7 +137,7 @@ const Leaf = (origProps: LeafProps) => {
             // Fixes https://github.com/udecode/plate/issues/2315
             '-webkit-user-modify': IS_WEBKIT ? 'inherit' : undefined,
           },
-          contentEditable: false,
+          contenteditable: false,
           ref: callbackPlaceholderRef,
         },
       }

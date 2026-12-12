@@ -4,7 +4,7 @@ import { withHistory } from 'slate-history'
 import { createMemo, createSignal } from 'solid-js'
 
 const PlainTextExample = () => {
-  const editor = createMemo(() => withHistory(withSolid(createEditor())), [])
+  const editor = createMemo(() => withHistory(withSolid(createEditor())))
   return (
     <Slate editor={editor()} initialValue={initialValue}>
       <Editable placeholder="Enter some plain text..." />

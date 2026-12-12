@@ -5,8 +5,8 @@ import { createMemo, createSignal } from 'solid-js'
 import styles from './styling.module.css'
 
 const StylingExample = () => {
-  const editor1 = createMemo(() => withHistory(withSolid(createEditor())), [])
-  const editor2 = createMemo(() => withHistory(withSolid(createEditor())), [])
+  const editor1 = createMemo(() => withHistory(withSolid(createEditor())))
+  const editor2 = createMemo(() => withHistory(withSolid(createEditor())))
   return (
     <div style={{ display: 'flex', 'flex-direction': 'column', gap: '40px' }}>
       <Slate

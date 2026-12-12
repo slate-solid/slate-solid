@@ -1,11 +1,12 @@
 {
   "name": "@slate-solid/slate-solid",
-  "version": "0.0.0",
+  "version": "2.0.0",
   "description": "",
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "lint": "eslint .",
+    "lint": "oxlint",
+    "format": "oxfmt",
     "ts:check": "tsc --build tsconfig.json",
     "build": "npm run ts:check && vite build && cp dist/index.html dist/404.html",
     "publish:npm": "./scripts/publish.sh",
@@ -14,31 +15,32 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/is-hotkey": "^0.1.10",
     "@types/is-url": "^1.2.32",
     "@types/node": "^22.7.5",
     "@types/prismjs": "^1.26.4",
-    "@typescript-eslint/parser": "^8.11.0",
-    "eslint": "^9.13.0",
-    "eslint-plugin-solid": "^0.14.3",
-    "solid-devtools": "^0.29.2",
-    "typescript": "^5.3.3",
-    "typescript-eslint": "^8.11.0",
-    "vite": "^5.0.11",
-    "vite-plugin-solid": "^2.8.2"
+    "eslint-plugin-solid": "^0.20.1",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.96.0",
+    "slate-hyperscript": "^0.100.0",
+    "typescript": "^7.0.0",
+    "vite": "^8.4.1"
   },
   "dependencies": {
     "@faker-js/faker": "^9.0.3",
     "@slate-solid/core": "file:./packages/core",
-    "@solid-devtools/overlay": "^0.30.1",
-    "@solidjs/router": "^0.14.9",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
     "image-extensions": "^1.1.0",
+    "is-hotkey": "^0.2.1",
     "is-url": "^1.2.4",
     "prismjs": "^1.29.0",
-    "slate": "^0.103.0",
-    "slate-dom": "file:./packages/slate-dom-preview",
+    "slate": "^0.147.8",
+    "slate-dom": "^0.147.10",
     "slate-history": "^0.109.0",
-    "solid-icons": "^1.1.0",
-    "solid-js": "^1.8.11"
+    "solid-icons": "^2.0.0",
+    "solid-js": "^2.0.0"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.22.4"

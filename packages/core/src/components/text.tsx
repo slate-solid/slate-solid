@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js/jsx-runtime'
+import type { JSX } from '@solidjs/web'
 import { Element, Range, Text as SlateText } from 'slate'
 import { useSlateStatic } from '../hooks/useSlateStatic'
 import { SolidEditor } from '../plugin/solid-editor'
@@ -28,7 +28,7 @@ export interface TextProps {
 const Text = (props: TextProps) => {
   const editor = useSlateStatic()
   const ref = useRef<HTMLSpanElement | null>(null)
-  const leaves = () => SlateText.decorations(props.text, props.decorations)
+  const leaves = () => SlateText.decorations(props.text, props.decorations).map(leafWithPosision => leafWithPosision.leaf)
   const key = () => SolidEditor.findKey(editor(), props.text)
 
   // Update element-related weak maps with the DOM element ref.

@@ -39,26 +39,28 @@ export function useSyncEditableWeakMaps({
   state,
 }: UseSyncEditableWeakMapsProps) {
   // This needs to run in `createEffect` to ensure `ref.current` has been set.
-  createEffect(() => {
+  createEffect(
+    () => editor(),
+    (editor) => {
     // Update element-related weak maps with the DOM element ref.
     let window
     if (ref.current && (window = getDefaultView(ref.current))) {
-      EDITOR_TO_WINDOW.set(editor(), window)
-      EDITOR_TO_ELEMENT.set(editor(), ref.current)
-      NODE_TO_ELEMENT.set(editor(), ref.current)
-      ELEMENT_TO_NODE.set(ref.current, editor())
+      EDITOR_TO_WINDOW.set(editor, window)
+      EDITOR_TO_ELEMENT.set(editor, ref.current)
+      NODE_TO_ELEMENT.set(editor, ref.current)
+      ELEMENT_TO_NODE.set(ref.current, editor)
     } else {
-      NODE_TO_ELEMENT.delete(editor())
+      NODE_TO_ELEMENT.delete(editor)
     }
 
     // Make sure the DOM selection state is in sync.
-    const { selection } = editor()
-    const root = SolidEditor.findDocumentOrShadowRoot(editor())
+    const { selection } = editor
+    const root = SolidEditor.findDocumentOrShadowRoot(editor)
     const domSelection = getSelection(root)
 
     if (
       !domSelection ||
-      !SolidEditor.isFocused(editor()) ||
+      !SolidEditor.isFocused(editor) ||
       androidInputManagerRef.current?.hasPendingAction()
     ) {
       return
@@ -94,7 +96,7 @@ export function useSyncEditableWeakMaps({
       }
 
       // verify that the dom selection is in the editor
-      const editorElement = EDITOR_TO_ELEMENT.get(editor())!
+      const editorElement = EDITOR_TO_ELEMENT.get(editor)!
       let hasDomSelectionInEditor = false
       if (
         editorElement.contains(anchorNode) &&
@@ -110,11 +112,11 @@ export function useSyncEditableWeakMaps({
         selection &&
         !forceChange
       ) {
-        const slateRange = SolidEditor.toSlateRange(editor(), domSelection, {
+        const slateRange = SolidEditor.toSlateRange(editor, domSelection, {
           exactMatch: true,
 
           // domSelection is not necessarily a valid Slate range
-          // (e.g. when clicking on contentEditable:false element)
+          // (e.g. when clicking on contenteditable:false element)
           suppressThrow: true,
         })
 
@@ -138,8 +140,8 @@ export function useSyncEditableWeakMaps({
       // then its children might just change - DOM responds to it on its own
       // but Slate's value is not being updated through any operation
       // and thus it doesn't transform selection on its own
-      if (selection && !SolidEditor.hasRange(editor(), selection)) {
-        editor().selection = SolidEditor.toSlateRange(editor(), domSelection, {
+      if (selection && !SolidEditor.hasRange(editor, selection)) {
+        editor.selection = SolidEditor.toSlateRange(editor, domSelection, {
           exactMatch: false,
           suppressThrow: true,
         })
@@ -150,10 +152,10 @@ export function useSyncEditableWeakMaps({
       state.isUpdatingSelection = true
 
       const newDomRange: DOMRange | null =
-        selection && SolidEditor.toDOMRange(editor(), selection)
+        selection && SolidEditor.toDOMRange(editor, selection)
 
       if (newDomRange) {
-        if (SolidEditor.isComposing(editor()) && !IS_ANDROID) {
+        if (SolidEditor.isComposing(editor) && !IS_ANDROID) {
           domSelection.collapseToEnd()
         } else if (Range.isBackward(selection!)) {
           domSelection.setBaseAndExtent(
@@ -170,7 +172,7 @@ export function useSyncEditableWeakMaps({
             newDomRange.endOffset,
           )
         }
-        scrollSelectionIntoView(editor(), newDomRange)
+        scrollSelectionIntoView(editor, newDomRange)
       } else {
         domSelection.removeAllRanges()
       }
@@ -198,7 +200,7 @@ export function useSyncEditableWeakMaps({
       if (ensureSelection) {
         const ensureDomSelection = (forceChange?: boolean) => {
           try {
-            const el = SolidEditor.toDOMNode(editor(), editor())
+            const el = SolidEditor.toDOMNode(editor, editor)
             el.focus()
 
             setDomSelection(forceChange)

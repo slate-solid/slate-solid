@@ -1,4 +1,5 @@
-import { createMemo, JSX, mergeProps } from 'solid-js'
+import { createMemo, merge, omit } from 'solid-js'
+import { type JSX, dynamic } from '@solidjs/web'
 import { direction as getDirection } from 'direction'
 import { Editor, Element as SlateElement, Node, Range } from 'slate'
 import { SolidEditor } from '../plugin/solid-editor'
@@ -16,7 +17,6 @@ import {
 } from './propTypes'
 
 import Text from './text'
-import { Div, Span } from './html'
 import { DefaultElement } from './defaultElement'
 import { Children } from './children'
 
@@ -33,9 +33,9 @@ export interface ElementProps {
  * Element.
  */
 const Element = (origProps: ElementProps) => {
-  const props = mergeProps(
+  const props = merge(
     { renderElement: (p: RenderElementProps) => <DefaultElement {...p} /> },
-    origProps,
+    origProps.renderElement ? origProps : omit(origProps, "renderElement"),
   )
   const editor = useSlateStatic()
   const readOnly = useReadOnly()
@@ -66,7 +66,7 @@ const Element = (origProps: ElementProps) => {
       'data-slate-node': 'element'
       'data-slate-void'?: true
       'data-slate-inline'?: true
-      contentEditable?: false
+      contenteditable?: false
       dir?: 'rtl'
       ref: (ref: HTMLElement | null) => void
     } = {
@@ -94,7 +94,7 @@ const Element = (origProps: ElementProps) => {
       attributes['data-slate-void'] = true
 
       if (!readOnly() && isInline()) {
-        attributes.contentEditable = false
+        attributes.contenteditable = false
       }
     }
 
@@ -115,7 +115,7 @@ const Element = (origProps: ElementProps) => {
 
     // If it's a void node, wrap the children in extra void-specific elements.
     if (isVoid()) {
-      const Tag = isInline() ? Span : Div
+      const Tag = dynamic(() => isInline() ? "span" : "div");
       const [[text]] = Node.texts(props.element)
 
       children = (

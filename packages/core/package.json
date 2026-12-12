@@ -1,7 +1,7 @@
 {
   "name": "@slate-solid/core",
   "description": "",
-  "version": "1.0.13",
+  "version": "2.0.0",
   "license": "MIT",
   "main": "./dist/index.js",
   "files": [
@@ -18,7 +18,7 @@
   "typesVersions": {},
   "browser": {},
   "exports": {
-    "solid": {
+    ".": {
       "development": "./dist/index.jsx",
       "import": "./dist/index.jsx"
     }
@@ -34,16 +34,17 @@
   "dependencies": {
     "@juggle/resize-observer": "^3.4.0",
     "direction": "^2.0.1",
-    "lodash": "^4.17.21"
+    "lodash": "^4.17.21",
+    "scroll-into-view-if-needed": "^3.2.1"
   },
   "devDependencies": {
     "@types/lodash": "^4.17.7",
-    "slate": "^0.103.0",
-    "slate-dom": "npm:@slate-solid/slate-dom-preview@^1.0.6"
+    "slate": "^0.147.8"
   },
   "peerDependencies": {
-    "slate": ">=0.99.0",
-    "slate-dom": ">=0.99.0"
+    "slate": ">=0.147.8",
+    "slate-dom": ">=0.147.10",
+    "solid-js": "^2.0.0"
   },
   "publishConfig": {
     "access": "public"

@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { Element, Text } from 'slate'
 
 export interface RenderElementProps {
@@ -40,7 +40,7 @@ export type RenderPlaceholderProps = {
   attributes: {
     'data-slate-placeholder': boolean
     dir?: 'rtl'
-    contentEditable: boolean
+    contenteditable: boolean
     ref: RefCallback<any>
     style: JSX.CSSProperties
   }

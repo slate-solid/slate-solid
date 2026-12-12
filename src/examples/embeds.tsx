@@ -68,7 +68,7 @@ const VideoElement = (
 
   return (
     <div {...props.attributes}>
-      <div contentEditable={false}>
+      <div contenteditable={false}>
         <div
           style={{
             padding: '75% 0 0 0',
@@ -77,7 +77,6 @@ const VideoElement = (
         >
           <iframe
             src={`${safeUrl()}?title=0&byline=0&portrait=0`}
-            // @ts-expect-error frameborder is not included in the types
             frameborder="0"
             style={{
               position: 'absolute',
